@@ -12,10 +12,16 @@ development team.
 - Hero with clear positioning + calls to action (View my work, Book a call
   → Calendly)
 - About (with photo), Services, and "What I work with" sections
-- Case studies (Problem → Solution → What was built → Tech → links):
-  - **AutoFlow** — automation dashboard, Next.js + Supabase. Live demo linked.
-  - **TaskLane** — Laravel + Blade Kanban task manager. Code on GitHub.
-  - **Cadence** — HTML/CSS/JS landing page with working signup validation. Code on GitHub.
+- Recent Work — four projects, each with a real screenshot preview:
+  - **AutoFlow** — automation monitoring dashboard, Next.js + Supabase.
+    Live demo: https://autoflow.findnoyan.me
+  - **TaskLane** — Laravel + Blade Kanban task manager. Code on GitHub
+    (no live deployment).
+  - **Cadence** — landing page with signup validation, FAQ, and pricing.
+    Live demo: https://cadence.findnoyan.me
+  - **LeadFlow** — lead CRM with Hot/Warm/Cold scoring and an AI
+    assistant, Next.js + Supabase + Gemini. Live demo:
+    https://leadflow.findnoyan.me
 - Contact form with client-side validation (sends via Web3Forms when
   configured, otherwise falls back to opening the visitor's mail app —
   see Contact form below)
@@ -28,6 +34,28 @@ instead of hardcoding text, so updates happen in one place.
 
 - React 19 + Vite
 - Tailwind CSS
+- Vercel (hosting + the `api/chat.js` serverless function)
+- Web3Forms (contact form delivery) and Gemini (chatbot answers),
+  both optional — see the sections below
+
+## Project structure
+
+```text
+api/chat.js            Vercel serverless function behind the chatbot
+public/                photos, work/ project previews, robots.txt, sitemap.xml
+src/components/        page sections (Hero, About, Services, Work,
+                       Contact, Footer, chatbot, ...)
+src/data/content.js    all site copy and project data in one place
+src/lib/               pure helpers (contact validation, chatbot FAQ)
+index.html             entry page with SEO / social meta
+```
+
+## Screenshots
+
+Project previews on the page are real captures of the live sites
+(TaskLane: its GitHub project page, since it has no live deployment),
+stored under `public/work/` as text SVG wrappers so they can be pushed
+through the GitHub API. They render identically to plain images.
 
 ## Getting started
 
@@ -118,8 +146,7 @@ To enable AI answers:
 
 The Hero shows a background-removed cutout of Noyan's navy-polo photo —
 large, directly on the cream background, no box or seam (Dennis-style
-hero, Issue #43). The About section shows the same photo for now; it goes
-text-only in Step 3. The site references:
+hero, Issue #43). The site references:
 
 - `public/noyan-about-cutout.svg` — hero cutout: transparent
   background-removed version of `noyan-about.jpg` (rembg; face/body pixels
@@ -140,5 +167,6 @@ themselves gracefully instead of showing a broken image.
 
 This portfolio only shows real projects from Noyan's own repositories, with
 no invented clients, testimonials, metrics, or prices. Where work was
-delivered with a team, it is described that way. The AutoFlow AI chatbot is
-marked "in progress" until it actually ships.
+delivered with a team, it is described that way. Project statuses match
+reality: AutoFlow, Cadence, and LeadFlow link to live demos; TaskLane is
+labelled "Code on GitHub" because it has no live deployment.
