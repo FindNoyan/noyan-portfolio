@@ -9,6 +9,7 @@ export default function About() {
   return (
     <section
       id="about"
+      aria-labelledby="about-heading"
       className="mx-auto max-w-6xl border-t border-line px-6 py-20 sm:py-24"
     >
       <div className="grid gap-10 md:grid-cols-[1fr_340px] md:gap-14">
@@ -17,7 +18,10 @@ export default function About() {
             <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold">
               04&nbsp;&middot;&nbsp;About
             </p>
-            <h2 className="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl">
+            <h2
+              id="about-heading"
+              className="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl"
+            >
               {about.heading}
             </h2>
           </Reveal>

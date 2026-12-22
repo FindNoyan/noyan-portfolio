@@ -226,6 +226,34 @@ body.loaded .hero-marquee-track {
   outline-offset: 3px;
 }
 
+/* Skip-to-content link (App.jsx): off-screen until keyboard focus,
+   then a clear pill in the site palette above the floating nav. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: #1e5c3a;
+  color: #faf7f0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid #c9a227;
+  outline-offset: 3px;
+}
+
+/* The skip link moves focus here; it is a landing target, not a
+   control, so it should not draw a focus outline around the page. */
+#main-content:focus {
+  outline: none;
+}
+
 /* Step 4 redesign: big email link with a gold underline that thickens on
    hover. An inset box-shadow animates smoothly (no layout work) and keeps
    the whole address tappable. */

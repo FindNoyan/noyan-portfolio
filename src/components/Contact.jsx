@@ -122,7 +122,11 @@ export default function Contact() {
 
 
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="mx-auto max-w-6xl px-6 py-20 sm:py-24"
+    >
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold">
           05&nbsp;&middot;&nbsp;Contact
@@ -132,7 +136,10 @@ export default function Contact() {
       <div className="mt-6 grid items-start gap-10 lg:mt-8 lg:grid-cols-[1.02fr_1fr] lg:gap-16">
         {/* Left: heading block — real copy from content.js. */}
         <Reveal delay={0}>
-          <h2 className="font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-[3.75rem]">
+          <h2
+            id="contact-heading"
+            className="font-display text-4xl font-semibold leading-[1.08] text-forest sm:text-5xl lg:text-[3.75rem]"
+          >
             {contact.heading}
           </h2>
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted">

@@ -261,14 +261,17 @@ export default function ProductDemos() {
   return (
     <section
       id="demos"
-      aria-label="Product demos"
+      aria-labelledby="demos-heading"
       className="mx-auto max-w-6xl px-6 py-20 sm:py-24"
     >
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold">
           Product Demos
         </p>
-        <h2 className="mt-4 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-tight tracking-tight text-forest">
+        <h2
+          id="demos-heading"
+          className="mt-4 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-tight tracking-tight text-forest"
+        >
           {demos.heading}
         </h2>
         <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">
