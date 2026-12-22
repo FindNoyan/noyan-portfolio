@@ -54,6 +54,12 @@ export function useSmoothScroll() {
       const el = document.querySelector(hash);
       if (!el) return;
       event.preventDefault();
+      // Skip link: move keyboard focus into <main>, not just the
+      // scroll position — otherwise the next Tab lands back in the nav
+      // and the skip link does nothing for keyboard users.
+      if (hash === "#main-content") {
+        el.focus({ preventScroll: true });
+      }
       if (lenis) {
         lenis.scrollTo(el, { offset: -140, duration: 1.4 });
       } else {

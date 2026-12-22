@@ -185,12 +185,19 @@ export default function Work() {
   const hovered = hover.index >= 0 ? projects[hover.index] : null;
 
   return (
-    <section id="work" className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <section
+      id="work"
+      aria-labelledby="work-heading"
+      className="mx-auto max-w-6xl px-6 py-20 sm:py-24"
+    >
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold">
           02&nbsp;&middot;&nbsp;Selected Projects
         </p>
-        <h2 className="mt-4 font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-none tracking-tight text-forest">
+        <h2
+          id="work-heading"
+          className="mt-4 font-display text-[clamp(3rem,7vw,6.5rem)] font-semibold leading-none tracking-tight text-forest"
+        >
           Recent{" "}
           <em className="font-medium italic text-emerald">Work</em>
         </h2>

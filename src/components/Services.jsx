@@ -49,12 +49,19 @@ export default function Services() {
   const [first, ...rest] = services;
 
   return (
-    <section id="services" className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="mx-auto max-w-6xl px-6 py-20 sm:py-24"
+    >
       <Reveal>
         <p className="text-xs font-semibold uppercase tracking-[0.34em] text-gold">
           03&nbsp;&middot;&nbsp;Services
         </p>
-        <h2 className="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl">
+        <h2
+          id="services-heading"
+          className="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl"
+        >
           What I do
         </h2>
       </Reveal>

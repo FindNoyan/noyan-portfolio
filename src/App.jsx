@@ -45,9 +45,16 @@ export default function App() {
     };
   }, []);
   return (
-    <div id="top" className="min-h-screen bg-base font-body text-ink">
+    <div className="min-h-screen bg-base font-body text-ink">
+      {/* Accessibility (roadmap item 5): first focusable element, so
+          keyboard users can jump past the nav. Visually hidden until
+          focused (.skip-link in index.css). The duplicate id="top" that
+          used to sit on this div is gone — the hero section owns it. */}
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <Nav />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <Work />
         <ProductDemos />

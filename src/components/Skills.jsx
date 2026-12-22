@@ -11,13 +11,20 @@ const labelColors = [
 
 export default function Skills() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="mx-auto max-w-6xl px-6 py-20 sm:py-24"
+    >
       <Reveal>
         <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-muted">
           <span className="inline-block h-2 w-2 rounded-full bg-gold" />
           Toolbox
         </p>
-        <h2 className="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl">
+        <h2
+          id="skills-heading"
+          className="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl"
+        >
           What I work with
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
