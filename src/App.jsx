@@ -1,15 +1,22 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Work from "./components/Work";
-import ProductDemos from "./components/ProductDemos";
-import Services from "./components/Services";
-import About from "./components/About";
-import Skills from "./components/Skills";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import Chatbot from "./components/Chatbot";
 import { useSmoothScroll } from "./lib/smoothScroll";
+
+// Performance (roadmap item 10): below-fold sections are code-split with
+// React.lazy so the first paint only needs Nav, Hero, and Work. Each lazy
+// section still renders in the same order inside one Suspense boundary;
+// the fallback reserves space so the page does not collapse while a chunk
+// loads. Work stays eager because it is the first section under the hero
+// and a primary nav anchor target.
+const ProductDemos = lazy(() => import("./components/ProductDemos"));
+const Services = lazy(() => import("./components/Services"));
+const About = lazy(() => import("./components/About"));
+const Skills = lazy(() => import("./components/Skills"));
+const Contact = lazy(() => import("./components/Contact"));
+const Footer = lazy(() => import("./components/Footer"));
+const Chatbot = lazy(() => import("./components/Chatbot"));
 
 // Step 3 redesign: section order matches the locked page plan and the
 // numbered eyebrows (02 Work, 03 Services, 04 About). Skills stays
@@ -57,14 +64,20 @@ export default function App() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <Work />
-        <ProductDemos />
-        <Services />
-        <About />
-        <Skills />
-        <Contact />
+        <Suspense
+          fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
+        >
+          <ProductDemos />
+          <Services />
+          <About />
+          <Skills />
+          <Contact />
+        </Suspense>
       </main>
-      <Footer />
-      <Chatbot />
+      <Suspense fallback={null}>
+        <Footer />
+        <Chatbot />
+      </Suspense>
     </div>
   );
 }
