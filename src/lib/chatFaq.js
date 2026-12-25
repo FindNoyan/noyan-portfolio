@@ -48,7 +48,7 @@ export function answerLocalFaq(rawMessage) {
       reply:
         `AutoFlow — ${project.description} ` +
         `${project.solution} Live demo: ${project.links[0].href}. ` +
-        `Note: its AI chatbot is still in progress — not yet shipped.`,
+        `Its AI chatbot is shipped — it answers questions from the user's own workflows and runs.`,
     };
   }
 
@@ -69,8 +69,17 @@ export function answerLocalFaq(rawMessage) {
       matched: true,
       reply:
         `Cadence — ${project.description} ` +
-        `${project.solution} Code on GitHub: ${project.links[0].href}. ` +
-        `There is no live demo for Cadence.`,
+        `${project.solution} Live demo: ${project.links[0].href}.`,
+    };
+  }
+
+  if (includesAny(text, ["leadflow", "lead crm", "crm"])) {
+    const project = projects.find((item) => item.name === "LeadFlow");
+    return {
+      matched: true,
+      reply:
+        `LeadFlow — ${project.description} ` +
+        `${project.solution} Live demo: ${project.links[0].href}.`,
     };
   }
 
@@ -174,12 +183,12 @@ export function answerLocalFaq(rawMessage) {
     return { matched: true, reply: `Find Noyan here:\n${list}` };
   }
 
-  if (includesAny(text, ["hi", "hello", "hey", "salam", "assalam"])) {
+  if (/\b(hi|hello|hey|salam|assalam)\b/.test(text)) {
     return {
       matched: true,
       reply:
         `Hi! Ask me about Noyan's services, his projects (AutoFlow, ` +
-        `TaskLane, Cadence), or how to book a call.`,
+        `LeadFlow, TaskLane, Cadence), or how to book a call.`,
     };
   }
 

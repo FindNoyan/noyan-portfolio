@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node node_modules/vite/bin/vite.js build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test src/lib/chatFaq.test.js src/lib/validateContact.test.js"
   },
   "dependencies": {
     "lenis": "1.1.14",
